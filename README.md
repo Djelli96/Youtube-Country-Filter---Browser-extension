@@ -43,18 +43,25 @@ The automated tests run in Chromium against a simulated YouTube. The extension h
 
 ## Install
 
-Build the extension first (see [Development](#development)). The results are in `dist/`.
+Download the file for your browser, or [build it yourself](#development):
+
+| Browser | File |
+| --- | --- |
+| Brave and Chrome on desktop | [youtube-country-filter-chromium.zip](downloads/youtube-country-filter-chromium.zip) |
+| Brave on Android | [youtube-country-filter-chromium.crx](downloads/youtube-country-filter-chromium.crx) |
+| Firefox on desktop and Android (not signed yet) | [youtube-country-filter-firefox.zip](downloads/youtube-country-filter-firefox.zip) |
 
 ### Brave and Chrome on desktop
 
-1. Open `brave://extensions` or `chrome://extensions`.
-2. Turn on **Developer mode**.
-3. Click **Load unpacked** and choose `dist/youtube-country-filter-chromium`.
-4. Reload YouTube.
+1. Unzip `youtube-country-filter-chromium.zip` into a folder you will keep.
+2. Open `brave://extensions` or `chrome://extensions`.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and choose the folder.
+5. Reload YouTube.
 
 ### Firefox on desktop (140 or later)
 
-To try it out, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and choose `dist/youtube-country-filter-firefox.zip`. Firefox removes it when you restart.
+To try it out, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and choose `youtube-country-filter-firefox.zip`. Firefox removes it when you restart.
 
 To keep it installed, [sign it](#signing-for-firefox) and open the signed `.xpi` in Firefox.
 
@@ -68,14 +75,14 @@ To keep it installed, [sign it](#signing-for-firefox) and open the signed `.xpi`
 
 1. Turn on `brave://flags/#brave-android-extensions` and restart Brave.
 2. Open `brave://extensions` and turn on **Developer mode**.
-3. Load the unpacked `youtube-country-filter-chromium` folder, or drag a packed `.crx` file onto the page.
+3. Drag `youtube-country-filter-chromium.crx` from your files app onto the page. If that fails, try **Load unpacked** with the unzipped folder.
 
 Brave's support for extensions on Android is new, so these steps may change.
 
 ### Signing for Firefox
 
 1. Sign in at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) with a free Mozilla account.
-2. Submit `dist/youtube-country-filter-firefox.zip` and choose **On your own**, so it is not listed publicly.
+2. Submit `youtube-country-filter-firefox.zip` and choose **On your own**, so it is not listed publicly.
 3. Download the signed `.xpi`.
 
 If you publish your own fork, change the add-on ID in `scripts/build.py` first.
@@ -105,6 +112,7 @@ npm run screenshots               # recreates docs/*.png
 | `extension/popup.*` | Settings menu |
 | `extension/_locales/` | English and German texts |
 | `scripts/build.py` | Builds the Chromium and Firefox versions |
+| `downloads/` | Ready-to-install files |
 | `test/` | Tests against a simulated YouTube, and the screenshot script |
 
 ## License
