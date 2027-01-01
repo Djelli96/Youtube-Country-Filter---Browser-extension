@@ -35,6 +35,7 @@ The screenshots show a demo page with invented channels.
 - Channels can state a wrong country or none at all, so some will slip through. Add those to your block list.
 - Scripts are only a hint. Devanagari is also used in Nepal, and Bengali in Bangladesh.
 - It works on the YouTube website only, not in the YouTube app.
+- If YouTube limits requests or lookups keep failing, the filter pauses for a while and shows everything it does not know yet.
 - YouTube changes its pages often, which can break the filter until it is updated.
 
 ## Status
@@ -89,7 +90,7 @@ If you publish your own fork, change the add-on ID in `scripts/build.py` first.
 
 ## Privacy
 
-The extension only contacts YouTube. It looks up each channel once and keeps the result in your browser for up to 60 days. It has no server, analytics or tracking.
+The extension only contacts YouTube. It looks up a channel when one of its videos comes close to the visible part of the page, and keeps the result in your browser for up to 60 days. It has no server, analytics or tracking.
 
 ## Development
 
@@ -100,7 +101,7 @@ npm run build                     # creates dist/
 
 npm install
 npx playwright install chromium
-npm test                          # desktop and mobile tests
+npm test                          # all tests
 npm run lint:firefox              # Mozilla's checks
 npm run screenshots               # recreates docs/*.png
 ```

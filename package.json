@@ -1,11 +1,11 @@
 {
   "name": "youtube-country-filter",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "license": "Apache-2.0",
   "scripts": {
     "build": "python3 scripts/build.py",
-    "test": "npm run build && node test/desktop.mjs && node test/mobile.mjs",
+    "test": "npm run build && node test/unit.mjs && node test/desktop.mjs && node test/mobile.mjs && node test/scale.mjs",
     "lint:firefox": "npm run build && npx web-ext lint -s dist/youtube-country-filter-firefox",
     "screenshots": "npm run build && node test/screenshots.mjs"
   },

@@ -56,15 +56,37 @@ const LF_SCRIPTS = [
   [/[\u0A00-\u0B7F\u0C00-\u0D7F]/g, 'IN'],      // Gurmukhi, Gujarati, Oriya, Telugu, Kannada, Malayalam
   [/[\u0B80-\u0BFF]/g, 'IN LK'],                 // Tamil
   [/[\u0D80-\u0DFF]/g, 'LK'],
-  [/[\u0E00-\u0E7F]/g, 'TH'],
+  [/[\u0E01-\u0E3A\u0E40-\u0E7F]/g, 'TH'],
   [/[\u0E80-\u0EFF]/g, 'LA'],
   [/[\u1000-\u109F]/g, 'MM'],
   [/[\u1780-\u17FF]/g, 'KH'],
-  [/[ơưăđ\u1EA0-\u1EF9]/gi, 'VN'],
-  [/[\u3040-\u30FF]/g, 'JP'],
+  // Without ă and đ (Romanian, Croatian) and without ẹ and ọ (Yoruba)
+  [/[ơưƠƯ\u1EA0-\u1EB7\u1EBA-\u1ECB\u1ECE-\u1EF9]/g, 'VN'],
+  [/[\u3041-\u30FA]/g, 'JP'],
   [/[\uAC00-\uD7AF]/g, 'KR KP']
 ].map(([re, cc]) => [re, cc.split(' ')]);
-function lfScriptHit(text, countries) {
-  const t = (text || '').normalize('NFC');
-  return LF_SCRIPTS.some(([re, cc]) => cc.some(x => countries.includes(x)) && (t.match(re) || []).length >= 3);
+// Returns a test for texts with at least three characters in a script of one of these countries.
+function lfScriptTest(countries) {
+  const active = LF_SCRIPTS.filter(([, cc]) => cc.some(x => countries.includes(x))).map(([re]) => re);
+  return text => {
+    if (!active.length || !/[^\u0000-\u00FF]/.test(text)) return false;   // most titles end here
+    const t = text.normalize('NFC');
+    return active.some(re => (t.match(re) || []).length >= 3);
+  };
+}
+
+// Every name a channel is known by: the given key, its ID and its @name
+const lfNames = (key, rec) => [...new Set([key, rec?.id, rec?.h].filter(Boolean))];
+
+// Current ISO codes only. Outdated ones would turn "Vietnam" into VD (North Vietnam).
+let lfCodes;
+function lfRegionCodes() {
+  if (!lfCodes) {
+    lfCodes = [];
+    for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) {
+      const r = String.fromCharCode(a, b);
+      if (new Intl.Locale('und-' + r).region === r) lfCodes.push(r);
+    }
+  }
+  return lfCodes;
 }

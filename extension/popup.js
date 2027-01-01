@@ -34,6 +34,7 @@ function move(key, to) {
   const from = to === 'allow' ? 'block' : 'allow';
   return save({ [to]: [...new Set([...cfg[to], key])], [from]: without(cfg[from], key) });
 }
+let shown = '';
 async function status() {
   let s = null;
   // On phones this menu may open as its own tab: then ask the YouTube tab used last.
@@ -42,6 +43,10 @@ async function status() {
   for (const t of tabs.slice(0, 15)) {
     try { s = await chrome.tabs.sendMessage(t.id, 'lf-status'); if (s) break; } catch { /* not a YouTube tab */ }
   }
+  // Redraw only when something changed, so the list does not jump while you tap.
+  const now = JSON.stringify(s);
+  if (now === shown) return;
+  shown = now;
   if (!s) { fill('hidden', []); $('status').textContent = lfText('openYouTube'); return; }
   fill('hidden', s.hidden.map(h => row((h.name || h.key) + (h.n > 1 ? ` (${h.n})` : ''), lfText('allow'),
     async () => { await move(h.key, 'allow'); setTimeout(status, 500); }, h.key)), lfText('nothing'));
@@ -50,12 +55,8 @@ async function status() {
 }
 chrome.storage.local.get('settings').then(({ settings }) => {
   cfg = { ...LF_DEFAULTS, ...settings };
-  const opts = [];
-  for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) {
-    const c = String.fromCharCode(a, b), n = region.of(c);
-    // current country codes only, no outdated duplicates or group codes
-    if (n && new Intl.Locale('und-' + c).region === c && !['EU', 'EZ', 'UN', 'ZZ', 'XA', 'XB', 'QO'].includes(c)) opts.push([n, c]);
-  }
+  const groupCodes = ['EU', 'EZ', 'UN', 'ZZ', 'XA', 'XB', 'QO'];
+  const opts = lfRegionCodes().filter(c => region.of(c) && !groupCodes.includes(c)).map(c => [region.of(c), c]);
   opts.sort((x, y) => x[0].localeCompare(y[0], lfLocale()));
   const group = (label, list) => { const g = document.createElement('optgroup'); g.label = label; g.append(...list); return g; };
   $('country').append(
@@ -76,5 +77,8 @@ chrome.storage.local.get('settings').then(({ settings }) => {
     await chrome.storage.local.remove(keys);
     $('clear').textContent = lfText('done');
   };
+  chrome.storage.onChanged.addListener(ch => {   // e.g. a channel allowed on the page itself
+    if (ch.settings) { cfg = { ...LF_DEFAULTS, ...ch.settings.newValue }; render(); }
+  });
   render(); status(); setInterval(status, 2000);
 });
