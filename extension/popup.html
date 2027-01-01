@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title data-i18n="title"></title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --mute: #666; --bg: #fff; --line: #e2e2e2; --btn: #f0f0f0; --acc: #0b6b57; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #eee; --mute: #a5a5a5; --bg: #1c1c1c; --line: #353535; --btn: #2c2c2c; --acc: #4fc3a7; } }
+  body { width: 340px; margin: 0; padding: 14px 16px; box-sizing: border-box; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, sans-serif; }
+  section { padding: 12px 0; border-top: 1px solid var(--line); }
+  h1 { font-size: 16px; margin: 0; } h2 { font-size: 13px; margin: 0 0 6px; font-weight: 600; }
+  header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; }
+  label.opt { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; }
+  input[type=checkbox] { accent-color: var(--acc); margin: 3px 0 0; flex: none; }
+  small, .mute { color: var(--mute); font-size: 12px; } small { display: block; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 170px; overflow: auto; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
+  li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  button, select, input[type=text] { font: inherit; font-size: 13px; color: var(--fg); background: var(--btn); border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; }
+  button { cursor: pointer; flex: none; } form { display: flex; gap: 6px; margin-top: 8px; } form > :first-child { flex: 1; min-width: 0; }
+  #countries { display: flex; flex-wrap: wrap; gap: 5px; max-height: 150px; overflow: auto; }
+  #countries button { padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+  #msg { min-height: 1.4em; margin: 4px 0 0; }
+  @media (pointer: coarse) {
+    body { width: auto; min-width: 300px; max-width: 520px; font-size: 16px; }
+    button, select, input[type=text] { font-size: 16px; padding: 9px 12px; }
+    #countries { max-height: 240px; gap: 8px; } #countries button { padding: 7px 12px; font-size: 14px; border-radius: 18px; }
+    input[type=checkbox] { width: 20px; height: 20px; } small, .mute { font-size: 14px; } ul { max-height: 260px; }
+  }
+</style></head><body>
+<header><h1 data-i18n="title"></h1><label><input type="checkbox" id="enabled"> <span data-i18n="on"></span></label></header>
+<section><h2 data-i18n="hiddenHere"></h2><ul id="hidden"></ul><p class="mute" id="status" style="margin:4px 0 0"></p></section>
+<section><h2 data-i18n="blockedCountries"></h2><div id="countries"></div>
+  <form id="addCountry"><select id="country" data-i18n-label="regionOrCountry"></select><button data-i18n="block"></button></form></section>
+<section>
+  <label class="opt"><input type="checkbox" id="script"><span><span data-i18n="optScript"></span><small data-i18n="optScriptHelp"></small></span></label>
+  <label class="opt"><input type="checkbox" id="strict"><span><span data-i18n="optStrict"></span><small data-i18n="optStrictHelp"></small></span></label>
+  <label class="opt"><input type="checkbox" id="comments"><span><span data-i18n="optComments"></span><small data-i18n="optCommentsHelp"></small></span></label>
+</section>
+<section><h2 data-i18n="alwaysBlock"></h2><ul id="block"></ul>
+  <form id="addBlock"><input type="text" data-i18n-hint="channelHint" data-i18n-label="blockChannel"><button data-i18n="block"></button></form></section>
+<section><h2 data-i18n="alwaysAllow"></h2><ul id="allow"></ul>
+  <form id="addAllow"><input type="text" data-i18n-hint="channelHint" data-i18n-label="allowChannel"><button data-i18n="allow"></button></form>
+  <p id="msg" class="mute" role="status"></p></section>
+<section style="padding-bottom:0"><button id="clear" data-i18n="recheck"></button></section>
+<script src="common.js"></script><script src="popup.js"></script>
+</body></html>

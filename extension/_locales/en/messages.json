@@ -1,0 +1,185 @@
+{
+  "extName": {
+    "message": "Country Filter for YouTube"
+  },
+  "extDesc": {
+    "message": "Hides YouTube videos, Shorts and channels from countries and regions you choose."
+  },
+  "title": {
+    "message": "Country Filter"
+  },
+  "on": {
+    "message": "on"
+  },
+  "hiddenHere": {
+    "message": "Hidden on this page"
+  },
+  "blockedCountries": {
+    "message": "Blocked countries"
+  },
+  "regionOrCountry": {
+    "message": "Region or country"
+  },
+  "block": {
+    "message": "Block"
+  },
+  "allow": {
+    "message": "Allow"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "removeX": {
+    "message": "Remove $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optScript": {
+    "message": "Use writing as a hint"
+  },
+  "optScriptHelp": {
+    "message": "When a channel states no country but writes in Hindi, Thai or Vietnamese, for example."
+  },
+  "optStrict": {
+    "message": "Hide channels without a country"
+  },
+  "optStrictHelp": {
+    "message": "Most thorough, but also hides many harmless channels."
+  },
+  "optComments": {
+    "message": "Filter comments too"
+  },
+  "optCommentsHelp": {
+    "message": "Sends many more requests to YouTube."
+  },
+  "alwaysBlock": {
+    "message": "Always block"
+  },
+  "alwaysAllow": {
+    "message": "Always allow"
+  },
+  "channelHint": {
+    "message": "@channel or link"
+  },
+  "blockChannel": {
+    "message": "Block channel"
+  },
+  "allowChannel": {
+    "message": "Allow channel"
+  },
+  "recheck": {
+    "message": "Check saved channels again"
+  },
+  "done": {
+    "message": "Done"
+  },
+  "noCountry": {
+    "message": "No country blocked"
+  },
+  "empty": {
+    "message": "Nothing here yet"
+  },
+  "nothing": {
+    "message": "Nothing"
+  },
+  "openYouTube": {
+    "message": "Open YouTube and reload the page to start the filter."
+  },
+  "paused": {
+    "message": "YouTube is slowing down requests. The filter will continue shortly."
+  },
+  "pending": {
+    "message": "Requests still running: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAChannel": {
+    "message": "That is not a channel. Use @channel or the link to the channel."
+  },
+  "wholeRegions": {
+    "message": "Whole regions"
+  },
+  "singleCountries": {
+    "message": "Single countries"
+  },
+  "r_seAsia": {
+    "message": "Southeast Asia"
+  },
+  "r_southAsia": {
+    "message": "South Asia"
+  },
+  "r_eastAsia": {
+    "message": "East Asia"
+  },
+  "r_centralAsia": {
+    "message": "Central Asia"
+  },
+  "r_middleEast": {
+    "message": "Middle East"
+  },
+  "r_northAfrica": {
+    "message": "North Africa"
+  },
+  "r_easternEurope": {
+    "message": "Eastern Europe"
+  },
+  "r_latinAmerica": {
+    "message": "Latin America"
+  },
+  "ovTitle": {
+    "message": "Hidden"
+  },
+  "ovCountry": {
+    "message": "$P1$ states $P2$ as its country.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ovScript": {
+    "message": "$P1$ states no country but uses a script from a blocked country.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ovNone": {
+    "message": "$P1$ states no country.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ovList": {
+    "message": "$P1$ is on your block list.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ovSwipe": {
+    "message": "Just swipe on."
+  },
+  "ovBack": {
+    "message": "Go back"
+  },
+  "ovOnce": {
+    "message": "Show once"
+  },
+  "ovAlways": {
+    "message": "Always allow channel"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "extName": {
+    "message": "Länderfilter für YouTube"
+  },
+  "extDesc": {
+    "message": "Blendet YouTube-Videos, Shorts und Kanäle aus ausgewählten Ländern und Regionen aus."
+  },
+  "title": {
+    "message": "Länderfilter"
+  },
+  "on": {
+    "message": "aktiv"
+  },
+  "hiddenHere": {
+    "message": "Auf dieser Seite ausgeblendet"
+  },
+  "blockedCountries": {
+    "message": "Gesperrte Länder"
+  },
+  "regionOrCountry": {
+    "message": "Region oder Land"
+  },
+  "block": {
+    "message": "Sperren"
+  },
+  "allow": {
+    "message": "Erlauben"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "removeX": {
+    "message": "$P1$ entfernen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optScript": {
+    "message": "Schrift zählt als Hinweis"
+  },
+  "optScriptHelp": {
+    "message": "Wenn ein Kanal kein Land angibt, aber z. B. Hindi, Thai oder Vietnamesisch schreibt."
+  },
+  "optStrict": {
+    "message": "Kanäle ohne Länderangabe ausblenden"
+  },
+  "optStrictHelp": {
+    "message": "Am gründlichsten, trifft aber auch viele harmlose Kanäle."
+  },
+  "optComments": {
+    "message": "Auch Kommentare filtern"
+  },
+  "optCommentsHelp": {
+    "message": "Löst deutlich mehr Abfragen an YouTube aus."
+  },
+  "alwaysBlock": {
+    "message": "Immer sperren"
+  },
+  "alwaysAllow": {
+    "message": "Immer erlauben"
+  },
+  "channelHint": {
+    "message": "@kanalname oder Link"
+  },
+  "blockChannel": {
+    "message": "Kanal sperren"
+  },
+  "allowChannel": {
+    "message": "Kanal erlauben"
+  },
+  "recheck": {
+    "message": "Gemerkte Kanäle neu prüfen"
+  },
+  "done": {
+    "message": "Erledigt"
+  },
+  "noCountry": {
+    "message": "Kein Land gesperrt"
+  },
+  "empty": {
+    "message": "Noch leer"
+  },
+  "nothing": {
+    "message": "Nichts"
+  },
+  "openYouTube": {
+    "message": "Öffne YouTube und lade die Seite neu, damit der Filter läuft."
+  },
+  "paused": {
+    "message": "YouTube bremst gerade die Abfragen, der Filter macht gleich weiter."
+  },
+  "pending": {
+    "message": "Abfragen laufen noch: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAChannel": {
+    "message": "Das ist kein Kanal. Nutze @kanalname oder den Link zum Kanal."
+  },
+  "wholeRegions": {
+    "message": "Ganze Regionen"
+  },
+  "singleCountries": {
+    "message": "Einzelne Länder"
+  },
+  "r_seAsia": {
+    "message": "Südostasien"
+  },
+  "r_southAsia": {
+    "message": "Südasien"
+  },
+  "r_eastAsia": {
+    "message": "Ostasien"
+  },
+  "r_centralAsia": {
+    "message": "Zentralasien"
+  },
+  "r_middleEast": {
+    "message": "Naher Osten"
+  },
+  "r_northAfrica": {
+    "message": "Nordafrika"
+  },
+  "r_easternEurope": {
+    "message": "Osteuropa"
+  },
+  "r_latinAmerica": {
+    "message": "Lateinamerika"
+  },
+  "ovTitle": {
+    "message": "Ausgeblendet"
+  },
+  "ovCountry": {
+    "message": "$P1$ gibt als Land $P2$ an.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ovScript": {
+    "message": "$P1$ nennt kein Land, nutzt aber eine Schrift aus einem gesperrten Land.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ovNone": {
+    "message": "$P1$ gibt kein Land an.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ovList": {
+    "message": "$P1$ steht auf deiner Sperrliste.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ovSwipe": {
+    "message": "Wisch einfach weiter."
+  },
+  "ovBack": {
+    "message": "Zurück"
+  },
+  "ovOnce": {
+    "message": "Einmal anzeigen"
+  },
+  "ovAlways": {
+    "message": "Kanal immer erlauben"
+  }
+}
